@@ -142,14 +142,33 @@ const featuredMenu = [
   }
 ];
 
-// Animate numbers count component
+// Scroll animation variants
+const textRevealVariants = {
+  hidden: { opacity: 0, y: 40, scale: 0.98 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const }
+  }
+};
+
+const staggerContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15
+    }
+  }
+};
+
 function CountUp({ value, suffix }: { value: number; suffix: string }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     let start = 0;
-    const duration = 2000; // 2 seconds
-    const increment = value / (duration / 16); // ~60fps
+    const duration = 2000;
+    const increment = value / (duration / 16);
     const timer = setInterval(() => {
       start += increment;
       if (start >= value) {
@@ -192,65 +211,98 @@ export default function Home() {
 
   return (
     <div className="relative z-10 w-full overflow-hidden">
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] lg:min-h-screen flex items-center justify-center pt-28 pb-16 lg:py-0 bg-espresso-black/45">
+      
+      {/* SECTION 1: HERO SLIDER WITH DYNAMIC IMAGE BACKGROUND */}
+      <section className="relative min-h-[calc(100vh-88px)] flex items-center justify-center pt-8 pb-16 lg:pt-12 lg:pb-16">
+        
+        {/* Dynamic Image Background with Frosted Overlay */}
+        <div className="absolute inset-0 z-0">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeSlide}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.75 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1 }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={banners[activeSlide].image}
+                alt="Banner Backdrop"
+                fill
+                className="object-cover"
+                unoptimized
+              />
+            </motion.div>
+          </AnimatePresence>
+          <div className="absolute inset-0 bg-espresso-white/88 backdrop-blur-[1px]" />
+        </div>
+
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           
-          {/* Left Text Column */}
-          <div className="lg:col-span-7 flex flex-col items-start gap-6">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="flex flex-col gap-4"
+          {/* Left Column Text with Scroll Reveal transform */}
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainerVariants}
+            className="lg:col-span-7 flex flex-col items-start gap-6"
+          >
+            <motion.span 
+              variants={textRevealVariants}
+              className="text-gold font-bold tracking-widest uppercase text-xs border-l-2 border-gold pl-3"
             >
-              <span className="text-gold font-medium tracking-widest uppercase text-sm border-l-2 border-gold pl-3">
-                A Junction For Junkies
-              </span>
-              <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
-                {banners[activeSlide].title}
-              </h1>
-              <p className="text-foreground/70 text-lg max-w-lg">
-                Experience Banswara's finest culinary junction, redesigned exactly for premium vibes and futuristic comfort.
-              </p>
-            </motion.div>
+              A Junction For Junkies
+            </motion.span>
+            
+            <motion.h1 
+              variants={textRevealVariants}
+              className="font-playfair text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-espresso-charcoal"
+            >
+              {banners[activeSlide].title}
+            </motion.h1>
+            
+            <motion.p 
+              variants={textRevealVariants}
+              className="text-espresso-charcoal/80 text-lg max-w-lg font-medium"
+            >
+              Experience Banswara's finest culinary junction, redesigned exactly for premium vibes and light visual comfort.
+            </motion.p>
 
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
+              variants={textRevealVariants}
               className="flex flex-wrap items-center gap-4 mt-2"
             >
               <Link
                 href={banners[activeSlide].btnLink}
-                className="px-8 py-4 bg-gold text-black font-semibold rounded-full border border-gold hover:bg-transparent hover:text-gold transition-all duration-300 shadow-md shadow-gold/20"
+                className="px-8 py-4 bg-gold text-white font-semibold rounded-full border border-gold hover:bg-transparent hover:text-gold transition-all duration-300 shadow-md shadow-gold/25"
               >
                 {banners[activeSlide].btnText}
               </Link>
               <Link
                 href="/menu"
-                className="px-8 py-4 bg-transparent text-foreground font-semibold rounded-full border border-foreground/30 hover:border-gold hover:text-gold transition-all duration-300"
+                className="px-8 py-4 bg-transparent text-espresso-charcoal font-semibold rounded-full border border-espresso-charcoal/30 hover:border-gold hover:text-gold transition-all duration-300"
               >
                 Explore Menu
               </Link>
             </motion.div>
-          </div>
+          </motion.div>
 
-          {/* Right Interactive Slide Card */}
+          {/* Right Column: Slide card display */}
           <div className="lg:col-span-5 relative w-full h-[380px] sm:h-[450px] flex items-center justify-center">
             {/* Background glowing rings */}
             <div className="absolute w-[300px] h-[300px] rounded-full border border-gold/10 animate-pulse z-0" />
-            <div className="absolute w-[400px] h-[400px] rounded-full border border-gold/5 animate-spin z-0" />
+            <div className="absolute w-[400px] h-[400px] rounded-full border border-gold/5 z-0" />
 
             <div className="relative z-10 w-full max-w-[400px] h-full glass-card rounded-3xl overflow-hidden shadow-2xl flex flex-col">
               <div className="relative w-full h-[65%] overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeSlide}
-                    initial={{ opacity: 0, scale: 1.1 }}
+                    initial={{ opacity: 0, scale: 1.05 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.6, ease: "easeInOut" }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.6 }}
                     className="absolute inset-0"
                   >
                     <Image
@@ -258,22 +310,22 @@ export default function Home() {
                       alt="Slider Food Banner"
                       fill
                       className="object-cover"
-                      unoptimized // Avoid caching errors with remote PHP panel files
+                      unoptimized
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-espresso-dark via-transparent to-transparent opacity-90" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-espresso-cream/90 via-transparent to-transparent opacity-80" />
                   </motion.div>
                 </AnimatePresence>
               </div>
 
               {/* Slider thumbs */}
-              <div className="p-5 flex-grow flex flex-col justify-between bg-espresso-card/90">
+              <div className="p-5 flex-grow flex flex-col justify-between bg-espresso-card/95">
                 <div className="flex items-center gap-3 justify-center">
-                  {banners[activeSlide].thumbs.map((thumb, index) => (
+                  {banners[activeSlide].thumbs.map((thumb) => (
                     <div
                       key={thumb.name}
                       className="flex flex-col items-center gap-1.5 flex-1"
                     >
-                      <div className="relative w-12 h-12 rounded-full overflow-hidden border border-gold/30 shadow-md bg-espresso">
+                      <div className="relative w-12 h-12 rounded-full overflow-hidden border border-gold/20 shadow-sm bg-espresso-cream">
                         <Image
                           src={thumb.src}
                           alt={thumb.name}
@@ -282,7 +334,7 @@ export default function Home() {
                           unoptimized
                         />
                       </div>
-                      <span className="text-[10px] uppercase tracking-wider text-foreground/75 font-semibold text-center truncate w-full">
+                      <span className="text-[10px] uppercase tracking-wider text-espresso-charcoal/75 font-semibold text-center truncate w-full">
                         {thumb.name}
                       </span>
                     </div>
@@ -295,7 +347,7 @@ export default function Home() {
                     onClick={() =>
                       setActiveSlide((prev) => (prev - 1 + banners.length) % banners.length)
                     }
-                    className="p-1 rounded-full border border-gold/25 text-gold hover:bg-gold hover:text-black transition-all"
+                    className="p-1 rounded-full border border-gold/20 text-gold hover:bg-gold hover:text-white transition-all"
                     aria-label="Previous slide"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -306,7 +358,7 @@ export default function Home() {
                         key={index}
                         onClick={() => setActiveSlide(index)}
                         className={`h-1.5 rounded-full transition-all duration-300 ${
-                          activeSlide === index ? "w-6 bg-gold" : "w-1.5 bg-foreground/30"
+                          activeSlide === index ? "w-6 bg-gold" : "w-1.5 bg-espresso-charcoal/20"
                         }`}
                         aria-label={`Go to slide ${index + 1}`}
                       />
@@ -314,7 +366,7 @@ export default function Home() {
                   </div>
                   <button
                     onClick={() => setActiveSlide((prev) => (prev + 1) % banners.length)}
-                    className="p-1 rounded-full border border-gold/25 text-gold hover:bg-gold hover:text-black transition-all"
+                    className="p-1 rounded-full border border-gold/20 text-gold hover:bg-gold hover:text-white transition-all"
                     aria-label="Next slide"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -326,14 +378,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Welcome Section */}
-      <section className="py-24 relative z-10 bg-transparent">
-        <div className="container mx-auto px-6">
+      {/* SECTION 2: WELCOME ABOUT WITH FULL ABOUT IMAGE BACKGROUND */}
+      <section className="py-28 relative z-10">
+        
+        {/* Full Image Backdrop with light frosted glass panel overlay */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://hungerlandcafe.com/images/hardik_final.jpg"
+            alt="About Background Backdrop"
+            fill
+            className="object-cover opacity-10 filter blur-[1px]"
+            unoptimized
+          />
+          <div className="absolute inset-0 bg-espresso-white/90" />
+        </div>
+
+        <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Left Image with Luxury Parallax effect */}
+            
+            {/* Left Image with Parallax Depth frame */}
             <div className="relative w-full h-[500px] flex items-center justify-center">
-              <div className="absolute inset-4 rounded-3xl border border-gold/20 translate-x-3 translate-y-3 z-0" />
-              <div className="relative z-10 w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-gold/10 bg-espresso">
+              <div className="absolute inset-4 rounded-3xl border border-gold/30 translate-x-3 translate-y-3 z-0" />
+              <div className="relative z-10 w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-gold/15 bg-espresso-cream">
                 <Image
                   src="https://hungerlandcafe.com/images/hardik_final.jpg"
                   alt="Welcome to HungerLand Cafe"
@@ -344,108 +410,162 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right About content */}
-            <div className="flex flex-col gap-8">
-              <div className="flex flex-col gap-2">
-                <span className="text-gold font-medium tracking-widest uppercase text-xs">
+            {/* Right content with scroll reveal transform */}
+            <motion.div 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={staggerContainerVariants}
+              className="flex flex-col gap-8"
+            >
+              <motion.div variants={textRevealVariants} className="flex flex-col gap-2">
+                <span className="text-gold font-bold tracking-widest uppercase text-xs">
                   Est. 3 Years Ago
                 </span>
-                <h2 className="font-playfair text-3xl sm:text-4xl font-bold tracking-wide text-white">
+                <h2 className="font-playfair text-3xl sm:text-4xl font-bold tracking-wide text-espresso-charcoal">
                   Welcome to HungerLand Cafe
                 </h2>
-                <div className="w-20 h-[3px] bg-gold rounded-full shadow-[0_0_8px_#cfa86b]" />
-              </div>
+                <div className="w-20 h-[3px] bg-gold rounded-full shadow-[0_0_8px_#b88e4f]" />
+              </motion.div>
 
               {/* Vision & Mission Cards */}
               <div className="flex flex-col gap-6">
-                <div className="glass-card p-6 rounded-2xl flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                <motion.div variants={textRevealVariants} className="glass-card p-6 rounded-2xl flex gap-4 border border-gold/15 shadow-sm">
+                  <div className="w-12 h-12 rounded-xl bg-gold/5 border border-gold/30 flex items-center justify-center text-gold shrink-0">
                     <Sparkle className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-playfair text-lg font-bold text-gold">Our Vision</h3>
-                    <p className="text-sm leading-relaxed text-foreground/75 mt-1">
+                    <h3 className="font-playfair text-lg font-bold text-espresso-charcoal">Our Vision</h3>
+                    <p className="text-sm leading-relaxed text-espresso-charcoal/85 mt-1">
                       Turned our dreams into our mission and our vision into our reality our Cafe@Hunger Land Cafe.
                     </p>
-                    <p className="text-xs italic text-gold-light mt-1.5 flex items-center gap-1">
+                    <p className="text-xs italic text-gold font-semibold mt-1.5 flex items-center gap-1">
                       #Dreamcometrue. Leaving a bit of sparkle wherever we go ⭐
                     </p>
                   </div>
-                </div>
+                </motion.div>
 
-                <div className="glass-card p-6 rounded-2xl flex gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                <motion.div variants={textRevealVariants} className="glass-card p-6 rounded-2xl flex gap-4 border border-gold/15 shadow-sm">
+                  <div className="w-12 h-12 rounded-xl bg-gold/5 border border-gold/30 flex items-center justify-center text-gold shrink-0">
                     <Utensils className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-playfair text-lg font-bold text-gold">Our Mission</h3>
-                    <p className="text-sm leading-relaxed text-foreground/75 mt-1">
+                    <h3 className="font-playfair text-lg font-bold text-espresso-charcoal">Our Mission</h3>
+                    <p className="text-sm leading-relaxed text-espresso-charcoal/85 mt-1">
                       We believe in quality and deliver the same.
                     </p>
-                    <p className="text-xs italic text-gold-light mt-1.5">
+                    <p className="text-xs italic text-gold font-semibold mt-1.5">
                       OUR MISSION is to serve everyone better than anyone else.
                     </p>
                   </div>
-                </div>
+                </motion.div>
               </div>
 
-              <Link
-                href="/about"
-                className="self-start px-6 py-3 border border-gold text-gold hover:bg-gold hover:text-black transition-all duration-300 rounded-full flex items-center gap-2 group font-semibold uppercase text-xs tracking-wider"
-              >
-                Read Our Full Story <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
+              <motion.div variants={textRevealVariants}>
+                <Link
+                  href="/about"
+                  className="inline-flex px-6 py-3 border border-gold text-gold hover:bg-gold hover:text-white transition-all duration-300 rounded-full items-center gap-2 font-semibold uppercase text-xs tracking-wider"
+                >
+                  Read Our Full Story <ArrowRight className="w-4 h-4" />
+                </Link>
+              </motion.div>
+            </motion.div>
+
           </div>
         </div>
       </section>
 
-      {/* Stats Counter Section */}
-      <section className="py-16 relative z-10 border-y border-gold/10 bg-espresso-black/80 backdrop-blur-md">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+      {/* SECTION 3: STAT COUNTERS WITH BG_4 IMAGE BACKGROUND */}
+      <section className="relative py-24 z-10">
+        
+        {/* Full Parallax Image backdrop */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://hungerlandcafe.com/images/bg_4.jpg"
+            alt="Stats Section Backdrop"
+            fill
+            className="object-cover"
+            unoptimized
+          />
+          {/* Champagne Glass overlay */}
+          <div className="absolute inset-0 bg-espresso-cream/85 backdrop-blur-[1px]" />
+        </div>
+
+        <div className="container mx-auto px-6 relative z-10 max-w-5xl">
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainerVariants}
+            className="glass-panel py-12 px-6 md:px-12 rounded-3xl grid grid-cols-2 lg:grid-cols-4 gap-8 text-center shadow-xl border border-gold/15"
+          >
             {stats.map((stat, idx) => {
               const IconComp = stat.icon;
               return (
-                <div key={idx} className="flex flex-col items-center gap-2">
-                  <div className="w-14 h-14 rounded-full bg-gold/5 border border-gold/25 flex items-center justify-center text-gold mb-2 shadow-sm shadow-gold/5">
-                    <IconComp className="w-6 h-6 text-gold-light" />
+                <motion.div variants={textRevealVariants} key={idx} className="flex flex-col items-center gap-2">
+                  <div className="w-14 h-14 rounded-full bg-espresso-card border border-gold/30 flex items-center justify-center text-gold mb-2 shadow-sm">
+                    <IconComp className="w-6 h-6 text-gold" />
                   </div>
                   <CountUp value={stat.value} suffix={stat.suffix} />
-                  <span className="text-xs uppercase tracking-widest text-foreground/60 mt-1 font-semibold">
+                  <span className="text-xs uppercase tracking-widest text-espresso-charcoal/70 mt-1 font-bold">
                     {stat.label}
                   </span>
-                </div>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Specialties/Menu Section */}
-      <section className="py-24 relative z-10 bg-transparent">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col items-center gap-2 text-center mb-16">
-            <span className="text-gold font-medium tracking-widest uppercase text-xs">
+      {/* SECTION 4: OUR SPECIALITIES WITH BG_4 DUST/FOOD BACKGROUND */}
+      <section className="py-28 relative z-10">
+        
+        {/* Full Image Backdrop */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://hungerlandcafe.com/images/bg_4.jpg"
+            alt="Menu Backdrop"
+            fill
+            className="object-cover opacity-65"
+            unoptimized
+          />
+          <div className="absolute inset-0 bg-espresso-white/90 backdrop-blur-[1px]" />
+        </div>
+
+        <div className="container mx-auto px-6 relative z-10">
+          
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainerVariants}
+            className="flex flex-col items-center gap-2 text-center mb-16"
+          >
+            <motion.span variants={textRevealVariants} className="text-gold font-bold tracking-widest uppercase text-xs">
               Specialities
-            </span>
-            <h2 className="font-playfair text-3xl sm:text-4xl font-bold tracking-wide text-white">
+            </motion.span>
+            <motion.h2 variants={textRevealVariants} className="font-playfair text-3xl sm:text-4xl font-bold tracking-wide text-espresso-charcoal">
               Our Menu Highlight
-            </h2>
-            <div className="w-24 h-[3px] bg-gold rounded-full shadow-[0_0_8px_#cfa86b]" />
-          </div>
+            </motion.h2>
+            <motion.div variants={textRevealVariants} className="w-24 h-[3px] bg-gold rounded-full shadow-[0_0_8px_#b88e4f]" />
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {featuredMenu.map((cat, idx) => {
-              const matchingMenuCat = featuredMenu[idx];
-              // Image mapped from menuData corresponding categories
               const catImages = [
                 "https://hungerlandcafe.com/adminPanel/loginsystem/admin/main_menu/2dec28ee5e71d6596961e94f27d7ea86.jpg",
                 "https://hungerlandcafe.com/adminPanel/loginsystem/admin/main_menu/722dbcff7648657f799e501dbef4e77e.jpg",
                 "https://hungerlandcafe.com/adminPanel/loginsystem/admin/main_menu/f2eb0cb49505d1956e3b0688fd35f636.jpg"
               ];
               return (
-                <div key={idx} className="glass-card rounded-2xl overflow-hidden flex flex-col h-full border border-gold/10">
+                <motion.div 
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.8, delay: idx * 0.15 }}
+                  key={idx} 
+                  className="glass-card rounded-2xl overflow-hidden flex flex-col h-full border border-gold/15 shadow-md"
+                >
                   <div className="relative w-full h-[180px] overflow-hidden">
                     <Image
                       src={catImages[idx]}
@@ -454,49 +574,75 @@ export default function Home() {
                       className="object-cover transition-transform duration-500 hover:scale-105"
                       unoptimized
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-espresso-card/90 to-transparent" />
-                    <h3 className="absolute bottom-4 left-6 font-playfair text-2xl font-bold text-white tracking-wide">
+                    <div className="absolute inset-0 bg-gradient-to-t from-espresso-white via-espresso-white/80 to-transparent" />
+                    <h3 className="absolute bottom-4 left-6 font-playfair text-2xl font-bold text-espresso-charcoal tracking-wide">
                       {cat.category}
                     </h3>
                   </div>
-                  <div className="p-6 flex-grow flex flex-col gap-4">
+                  <div className="p-6 flex-grow flex flex-col gap-4 bg-espresso-card/50">
                     {cat.items.map((item, itemIdx) => (
                       <div key={itemIdx} className="flex justify-between items-center border-b border-gold/5 pb-2">
-                        <span className="font-medium text-sm text-foreground/90">{item.name}</span>
-                        <span className="font-mono text-gold text-sm font-semibold">{item.price}</span>
+                        <span className="font-semibold text-sm text-espresso-charcoal/85">{item.name}</span>
+                        <span className="font-mono text-gold text-sm font-bold">{item.price}</span>
                       </div>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
 
-          <div className="flex justify-center mt-12">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex justify-center mt-12"
+          >
             <Link
               href="/menu"
-              className="px-8 py-3.5 bg-transparent border border-gold text-gold hover:bg-gold hover:text-black transition-all duration-300 rounded-full font-bold uppercase text-xs tracking-widest"
+              className="px-8 py-3.5 bg-transparent border border-gold text-gold hover:bg-gold hover:text-white transition-all duration-300 rounded-full font-bold uppercase text-xs tracking-widest shadow-sm"
             >
               View Full Menu
             </Link>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-24 relative z-10 bg-espresso-black/60 border-t border-gold/10">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col items-center gap-2 text-center mb-12">
-            <span className="text-gold font-medium tracking-widest uppercase text-xs">
-              Happy Moments
-            </span>
-            <h2 className="font-playfair text-3xl sm:text-4xl font-bold tracking-wide text-white">
-              Our Customers Love Us
-            </h2>
-            <div className="w-24 h-[3px] bg-gold rounded-full shadow-[0_0_8px_#cfa86b]" />
-          </div>
+      {/* SECTION 5: CUSTOMER REVIEWS WITH BG_5 IMAGE BACKGROUND */}
+      <section className="relative py-28 z-10 border-t border-gold/10">
+        
+        {/* Full Image Background Backdrop */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://hungerlandcafe.com/images/bg_5.jpg"
+            alt="Testimonials Backdrop"
+            fill
+            className="object-cover opacity-65"
+            unoptimized
+          />
+          {/* Frosted Champagne overlay */}
+          <div className="absolute inset-0 bg-espresso-cream/88 backdrop-blur-[1px]" />
+        </div>
 
-          <div className="max-w-3xl mx-auto glass-card p-8 md:p-12 rounded-3xl relative">
+        <div className="container mx-auto px-6 relative z-10">
+          
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainerVariants}
+            className="flex flex-col items-center gap-2 text-center mb-12"
+          >
+            <motion.span variants={textRevealVariants} className="text-gold font-bold tracking-widest uppercase text-xs">
+              Happy Moments
+            </motion.span>
+            <motion.h2 variants={textRevealVariants} className="font-playfair text-3xl sm:text-4xl font-bold tracking-wide text-espresso-charcoal">
+              Our Customers Love Us
+            </motion.h2>
+            <motion.div variants={textRevealVariants} className="w-24 h-[3px] bg-gold rounded-full shadow-[0_0_8px_#b88e4f]" />
+          </motion.div>
+
+          <div className="max-w-3xl mx-auto glass-card p-8 md:p-12 rounded-3xl relative border border-gold/20 shadow-xl">
             <div className="absolute top-6 left-6 text-gold/10">
               <Quote className="w-16 h-16 shrink-0" />
             </div>
@@ -505,20 +651,20 @@ export default function Home() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeReview}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
+                  initial={{ opacity: 0, y: 15, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -15, scale: 0.98 }}
                   transition={{ duration: 0.4 }}
                   className="flex flex-col gap-4 text-center"
                 >
-                  <p className="text-foreground/85 text-base md:text-lg italic leading-relaxed">
+                  <p className="text-espresso-charcoal/85 text-base md:text-lg italic leading-relaxed">
                     "{reviews[activeReview].text}"
                   </p>
                   <div>
                     <h4 className="font-playfair font-bold text-lg text-gold">
                       - {reviews[activeReview].name}
                     </h4>
-                    <span className="text-xs uppercase tracking-widest text-foreground/50">
+                    <span className="text-xs uppercase tracking-widest text-espresso-charcoal/50 font-semibold">
                       {reviews[activeReview].role}
                     </span>
                   </div>
@@ -526,12 +672,12 @@ export default function Home() {
               </AnimatePresence>
 
               {/* Review Buttons Links */}
-              <div className="flex items-center justify-center gap-6 mt-8 pt-6 border-t border-gold/5 flex-wrap">
+              <div className="flex items-center justify-center gap-6 mt-8 pt-6 border-t border-gold/10 flex-wrap">
                 <a
                   href="https://g.page/hunger-land-cafe/review?gm"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold hover:text-gold-light transition-colors"
+                  className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold hover:text-gold-light transition-colors"
                 >
                   <PenSquare className="w-4 h-4" /> Write Review
                 </a>
@@ -539,7 +685,7 @@ export default function Home() {
                   href="https://www.google.com/search?q=hungerland+cafe"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold hover:text-gold-light transition-colors"
+                  className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold hover:text-gold-light transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" /> Read More
                 </a>
@@ -552,7 +698,7 @@ export default function Home() {
                     key={index}
                     onClick={() => setActiveReview(index)}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
-                      activeReview === index ? "w-6 bg-gold" : "w-1.5 bg-foreground/30"
+                      activeReview === index ? "w-6 bg-gold" : "w-1.5 bg-espresso-charcoal/20"
                     }`}
                     aria-label={`Go to testimonial ${index + 1}`}
                   />

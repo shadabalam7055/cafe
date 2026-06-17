@@ -53,32 +53,41 @@ export default function Gallery() {
     <div className="relative z-10 w-full bg-transparent">
       {/* Banner Header */}
       <section
-        className="relative h-[40vh] flex items-center justify-center bg-cover bg-center"
+        className="relative min-h-[40vh] pt-16 pb-12 flex items-center justify-center bg-cover bg-center"
         style={{
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://hungerlandcafe.com/images/bg_4.jpg')`,
+          backgroundImage: `url('https://hungerlandcafe.com/images/bg_4.jpg')`,
         }}
       >
-        <div className="absolute inset-0 bg-espresso-black/35 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-espresso-cream/60 dark:bg-black/60 backdrop-blur-[0.5px]" />
         <div className="relative z-10 text-center flex flex-col gap-2">
-          <span className="text-gold tracking-widest uppercase text-xs font-semibold">
+          <motion.span 
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-gold tracking-widest uppercase text-xs font-bold"
+          >
             Happy Moments
-          </span>
-          <h1 className="font-playfair text-4xl sm:text-5xl font-bold tracking-wider text-white">
+          </motion.span>
+          <motion.h1 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="font-playfair text-4xl sm:text-5xl font-bold tracking-wider text-espresso-charcoal"
+          >
             Our Gallery
-          </h1>
+          </motion.h1>
           <div className="w-16 h-[2px] bg-gold mx-auto mt-2" />
         </div>
       </section>
 
       {/* Tabs / Filters section */}
-      <section className="py-10 bg-espresso-black/30 border-y border-gold/10 sticky top-16 z-30 backdrop-blur-md">
+      <section className="py-8 bg-espresso-cream border-y border-gold/15 sticky top-[80px] z-30 shadow-md">
         <div className="container mx-auto px-6 flex items-center justify-center gap-2 overflow-x-auto scrollbar-none snap-x">
           <button
             onClick={() => setActiveTab("all")}
             className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 border snap-start ${
               activeTab === "all"
-                ? "bg-gold border-gold text-black shadow-md shadow-gold/15"
-                : "bg-transparent border-gold/15 text-foreground/80 hover:border-gold hover:text-gold"
+                ? "bg-gold border-gold text-white shadow-md shadow-gold/20"
+                : "bg-transparent border-gold/20 text-espresso-charcoal/80 hover:border-gold hover:text-gold"
             }`}
           >
             All Stories
@@ -89,8 +98,8 @@ export default function Gallery() {
               onClick={() => setActiveTab(tab.id)}
               className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 border snap-start whitespace-nowrap ${
                 activeTab === tab.id
-                  ? "bg-gold border-gold text-black shadow-md shadow-gold/15"
-                  : "bg-transparent border-gold/15 text-foreground/80 hover:border-gold hover:text-gold"
+                  ? "bg-gold border-gold text-white shadow-md shadow-gold/20"
+                  : "bg-transparent border-gold/20 text-espresso-charcoal/80 hover:border-gold hover:text-gold"
               }`}
             >
               {tab.title}
@@ -113,7 +122,7 @@ export default function Gallery() {
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.4 }}
                   onClick={() => openLightbox(img.src)}
-                  className="relative group aspect-square rounded-2xl overflow-hidden border border-gold/10 bg-espresso-card/50 cursor-pointer shadow-lg hover:shadow-gold/10 shadow-black/50"
+                  className="relative group aspect-square rounded-2xl overflow-hidden border border-gold/15 bg-espresso-card/50 cursor-pointer shadow-md hover:shadow-gold/10"
                 >
                   <Image
                     src={img.src}
@@ -123,11 +132,11 @@ export default function Gallery() {
                     unoptimized
                   />
                   {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-espresso-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2">
-                    <div className="w-12 h-12 rounded-full border border-gold text-gold flex items-center justify-center bg-espresso-black/85 transition-transform duration-300 scale-90 group-hover:scale-100 shadow-md">
+                  <div className="absolute inset-0 bg-espresso-card/75 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2">
+                    <div className="w-12 h-12 rounded-full border border-gold text-gold flex items-center justify-center bg-espresso-card transition-transform duration-300 scale-90 group-hover:scale-100 shadow-md">
                       <Eye className="w-5 h-5" />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-gold-light mt-1">
+                    <span className="text-xs font-bold uppercase tracking-widest text-espresso-charcoal mt-1">
                       View Frame
                     </span>
                   </div>
@@ -146,16 +155,16 @@ export default function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeLightbox}
-            className="fixed inset-0 w-screen h-screen z-50 bg-black/95 flex items-center justify-center p-6"
+            className="fixed inset-0 w-screen h-screen z-50 bg-espresso-cream/95 backdrop-blur-md flex items-center justify-center p-6"
           >
             {/* Top Close Bar */}
-            <div className="absolute top-6 left-0 w-full px-8 flex justify-between items-center text-foreground/50 z-50">
-              <span className="text-xs uppercase tracking-widest font-mono text-gold-light">
+            <div className="absolute top-6 left-0 w-full px-8 flex justify-between items-center text-espresso-charcoal/70 z-50">
+              <span className="text-xs uppercase tracking-widest font-mono text-gold font-bold">
                 {selectedImageIdx + 1} / {allImages.length}
               </span>
               <button
                 onClick={closeLightbox}
-                className="p-2 rounded-full bg-espresso-card border border-gold/25 text-gold hover:bg-gold hover:text-black transition-all"
+                className="p-2 rounded-full bg-espresso-card border border-gold/30 text-gold hover:bg-gold hover:text-white transition-all shadow-md cursor-pointer"
                 aria-label="Close image display"
               >
                 <X className="w-5 h-5" />
@@ -165,7 +174,7 @@ export default function Gallery() {
             {/* Left navigation */}
             <button
               onClick={navigatePrev}
-              className="absolute left-6 z-50 p-3 rounded-full bg-espresso-card/80 border border-gold/25 text-gold hover:bg-gold hover:text-black transition-all"
+              className="absolute left-6 z-50 p-3 rounded-full bg-espresso-card/80 border border-gold/30 text-gold hover:bg-gold hover:text-white transition-all shadow-md cursor-pointer"
               aria-label="Previous image"
             >
               <ChevronLeft className="w-6 h-6" />
@@ -180,7 +189,7 @@ export default function Gallery() {
               className="relative w-full max-w-4xl h-[70vh] flex items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative w-full h-full max-h-[600px] rounded-2xl overflow-hidden shadow-2xl border border-gold/20 bg-espresso">
+              <div className="relative w-full h-full max-h-[600px] rounded-2xl overflow-hidden shadow-2xl border border-gold/15 bg-espresso-card">
                 <Image
                   src={allImages[selectedImageIdx].src}
                   alt={allImages[selectedImageIdx].alt}
@@ -194,7 +203,7 @@ export default function Gallery() {
             {/* Right navigation */}
             <button
               onClick={navigateNext}
-              className="absolute right-6 z-50 p-3 rounded-full bg-espresso-card/80 border border-gold/25 text-gold hover:bg-gold hover:text-black transition-all"
+              className="absolute right-6 z-50 p-3 rounded-full bg-espresso-card/80 border border-gold/30 text-gold hover:bg-gold hover:text-white transition-all shadow-md cursor-pointer"
               aria-label="Next image"
             >
               <ChevronRight className="w-6 h-6" />

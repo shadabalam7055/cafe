@@ -155,14 +155,14 @@ function ParallaxScene() {
   return (
     <group ref={groupRef}>
       {/* Lightings */}
-      <ambientLight intensity={0.2} />
-      <directionalLight position={[10, 15, 5]} intensity={0.5} />
-      <pointLight position={[-10, -10, -10]} intensity={0.3} color="#eecd91" />
+      <ambientLight intensity={0.4} />
+      <directionalLight position={[10, 15, 5]} intensity={0.7} />
+      <pointLight position={[-10, -10, -10]} intensity={0.4} color="#eecd91" />
       <spotLight
         position={[0, 20, 10]}
         angle={0.6}
         penumbra={1}
-        intensity={0.8}
+        intensity={1.2}
         color="#cfa86b"
       />
 
@@ -225,25 +225,5 @@ function ParallaxScene() {
 }
 
 export default function FloatingIngredients() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
-
-  return (
-    <div className="fixed inset-0 w-screen h-screen z-0 pointer-events-none overflow-hidden bg-black">
-      {/* Subtle espresso gradient overlay on bottom layer */}
-      <div className="absolute inset-0 bg-radial-gradient z-0 pointer-events-none opacity-40" />
-      <Canvas
-        shadows
-        camera={{ position: [0, 0, 20], fov: 60 }}
-        style={{ width: "100%", height: "100%" }}
-      >
-        <ParallaxScene />
-      </Canvas>
-    </div>
-  );
+  return null;
 }

@@ -46,7 +46,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 bg-espresso-black border-t border-gold/15 pt-16 pb-24 lg:pb-12 text-foreground/85">
+    <footer className="relative z-10 bg-espresso-cream border-t border-gold/15 pt-16 pb-24 lg:pb-12 text-foreground/85">
       {/* FontAwesome script for social icons (safe to add inside footer context) */}
       <link
         rel="stylesheet"
@@ -153,12 +153,12 @@ export default function Footer() {
           <span className="flex items-center gap-1">
             Created with <Heart className="w-3 h-3 text-red-500 fill-red-500" /> by
             <a
-              href="https://integerbyte.com"
+              href="https://www.maancreatix.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gold hover:underline ml-1"
             >
-              IntegerByte
+              Maan Creatix
             </a>
           </span>
         </p>
@@ -167,7 +167,7 @@ export default function Footer() {
       {/* Floating Scroll to Top Button */}
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-20 right-6 lg:bottom-8 lg:right-8 z-40 p-3 rounded-full border border-gold/40 bg-espresso-black/85 backdrop-blur-sm text-gold hover:bg-gold hover:text-black transition-all duration-300 shadow-md ${
+        className={`fixed bottom-20 right-6 lg:bottom-8 lg:right-8 z-40 p-3 rounded-full border border-gold/40 bg-espresso-card/85 backdrop-blur-sm text-gold hover:bg-gold hover:text-espresso-white transition-all duration-300 shadow-md ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
         }`}
         aria-label="Scroll to top"
@@ -176,7 +176,7 @@ export default function Footer() {
       </button>
 
       {/* Mobile Bottom Bar (Fixed) */}
-      <div className="lg:hidden fixed bottom-0 left-0 w-full h-16 bg-espresso-black/95 backdrop-blur-md border-t border-gold/20 grid grid-cols-3 z-40 shadow-lg">
+      <div className="lg:hidden fixed bottom-0 left-0 w-full h-16 bg-espresso-cream/95 backdrop-blur-md border-t border-gold/20 grid grid-cols-3 z-40 shadow-lg">
         <a
           href="mailto:hungerlandcafe@gmail.com"
           className="flex flex-col items-center justify-center gap-1 text-xs text-foreground/75 hover:text-gold transition-colors"
